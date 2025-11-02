@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { formatDistanceToNow } from 'date-fns';
 import { MoreHorizontal, Bot, Ban } from 'lucide-react';
 import { explainPotentialIntrusion } from '@/ai/flows/explain-potential-intrusion';
 import { logData as initialLogs } from '@/lib/data';
@@ -41,6 +40,7 @@ import { Skeleton } from '../ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import { statusIcons } from '@/lib/icons';
 import { cn } from '@/lib/utils';
+import { ClientOnlyTimestamp } from '../client-only-timestamp';
 
 type LogFeedTableProps = {
   onRowClick?: (log: LogEntry) => void;
@@ -135,9 +135,7 @@ export function LogFeedTable({ onRowClick }: LogFeedTableProps) {
                     {log.ip}
                   </TableCell>
                   <TableCell className="hidden lg:table-cell">
-                    {formatDistanceToNow(new Date(log.timestamp), {
-                      addSuffix: true,
-                    })}
+                    <ClientOnlyTimestamp timestamp={log.timestamp} />
                   </TableCell>
                   <TableCell className="hidden sm:table-cell">
                     {log.threatType && (
