@@ -1,8 +1,8 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { formatDistanceToNow } from "date-fns"
-import { MoreHorizontal, Shield, ShieldAlert, ShieldCheck, CircleDot, Bot, Ban } from "lucide-react"
+import { MoreHorizontal, Bot, Ban } from "lucide-react"
 import { explainPotentialIntrusion } from "@/ai/flows/explain-potential-intrusion"
 import { logData as initialLogs } from "@/lib/data"
 import type { LogEntry } from "@/types"
@@ -28,12 +28,7 @@ import { Badge } from "@/components/ui/badge"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"
 import { Skeleton } from "../ui/skeleton"
 import { useToast } from "@/hooks/use-toast"
-
-const statusIcons = {
-  Normal: <CircleDot className="h-4 w-4 text-green-500" />,
-  Threat: <ShieldAlert className="h-4 w-4 text-destructive" />,
-  Blocked: <ShieldCheck className="h-4 w-4 text-orange-500" />,
-}
+import { statusIcons } from "@/lib/icons"
 
 export function LogFeedTable() {
   const [logs, setLogs] = useState<LogEntry[]>(initialLogs)
@@ -82,21 +77,27 @@ export function LogFeedTable() {
             <TableHeader>
               <TableRow>
                 <TableHead className="w-[80px]">Status</TableHead>
-                <TableHead>IP Address</TableHead>
-                <TableHead>Timestamp</TableHead>
                 <TableHead>Log Entry</TableHead>
-                <TableHead className="w-[100px]">Threat Type</TableHead>
+                <TableHead className="hidden md:table-cell">IP Address</TableHead>
+                <TableHead className="hidden lg:table-cell">Timestamp</TableHead>
+                <TableHead className="hidden sm:table-cell">Threat Type</TableHead>
                 <TableHead className="text-right w-[50px]">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {logs.map((log) => (
                 <TableRow key={log.id}>
-                  <TableCell>{statusIcons[log.status]}</TableCell>
-                  <TableCell className="font-code">{log.ip}</TableCell>
-                  <TableCell>{formatDistanceToNow(new Date(log.timestamp), { addSuffix: true })}</TableCell>
-                  <TableCell className="font-code max-w-sm truncate">{log.message}</TableCell>
                   <TableCell>
+                    <span className="sr-only">{log.status}</span>
+                    {statusIcons[log.status]}
+                  </TableCell>
+                   <TableCell>
+                    <div className="font-code max-w-[150px] truncate sm:max-w-sm">{log.message}</div>
+                    <div className="text-xs text-muted-foreground md:hidden">{log.ip}</div>
+                  </TableCell>
+                  <TableCell className="hidden md:table-cell font-code">{log.ip}</TableCell>
+                  <TableCell className="hidden lg:table-cell">{formatDistanceToNow(new Date(log.timestamp), { addSuffix: true })}</TableCell>
+                  <TableCell className="hidden sm:table-cell">
                     {log.threatType && <Badge variant={log.status === 'Threat' ? 'destructive' : 'secondary'}>{log.threatType}</Badge>}
                   </TableCell>
                   <TableCell className="text-right">
