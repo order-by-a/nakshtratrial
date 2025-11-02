@@ -13,9 +13,9 @@ export default function DashboardLayout({
       <Sidebar>
         <AppSidebar />
       </Sidebar>
-      <div className="flex flex-1 flex-col">
+      <div className="flex flex-1 flex-col bg-muted/30 dark:bg-muted/10">
         <AppHeader />
-        <SidebarInset className="bg-muted/30 dark:bg-muted/10">
+        <SidebarInset>
             <main className="p-4 sm:p-6 lg:p-8">{children}</main>
         </SidebarInset>
       </div>
