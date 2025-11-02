@@ -1,34 +1,34 @@
-"use client"
+'use client';
 
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
+} from '@/components/ui/card';
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
-} from "@/components/ui/chart"
+} from '@/components/ui/chart';
 
 const chartData = [
-  { type: "DoS", threats: 186 },
-  { type: "Probe", threats: 305 },
-  { type: "R2L", threats: 237 },
-  { type: "U2R", threats: 73 },
-  { type: "Malware", threats: 209 },
-  { type: "SQLi", threats: 98 },
-]
+  { type: 'DoS', threats: 186 },
+  { type: 'Probe', threats: 305 },
+  { type: 'R2L', threats: 237 },
+  { type: 'U2R', threats: 73 },
+  { type: 'Malware', threats: 209 },
+  { type: 'SQLi', threats: 98 },
+];
 
 const chartConfig = {
   threats: {
-    label: "Threats",
-    color: "hsl(var(--accent))",
+    label: 'Threats',
+    color: 'hsl(var(--accent))',
   },
-}
+};
 
 export function ThreatsChart() {
   return (
@@ -38,7 +38,7 @@ export function ThreatsChart() {
         <CardDescription>Last 7 days</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig} className="h-64">
+        <ChartContainer config={chartConfig} className="h-40">
           <BarChart accessibilityLayer data={chartData}>
             <CartesianGrid vertical={false} />
             <XAxis
@@ -58,5 +58,5 @@ export function ThreatsChart() {
         </ChartContainer>
       </CardContent>
     </Card>
-  )
+  );
 }
